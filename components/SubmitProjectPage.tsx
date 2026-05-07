@@ -4,17 +4,12 @@ import React, { useState, useRef } from "react";
 import {
   Upload,
   X,
-  CheckCircle2,
   Loader2,
   FileText,
   Video,
   ArrowRight,
 } from "lucide-react";
 
-// ============================================================
-//  Apps Script Web App URL — set in .env.local / Vercel env vars
-//  Veja apps-script/Code.gs + README.md
-// ============================================================
 const APPS_SCRIPT_URL = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL || "";
 
 // File limits
@@ -22,16 +17,18 @@ const MAX_FILES = 5;
 const MAX_FILE_MB = 10;
 const MAX_TOTAL_MB = 30;
 
-// Brand tokens — Superteam Brasil
+// Brand tokens — The Garage / Superteam Brasil DemoDay
 const BRAND = {
-  cream: "#FBF1CC",
-  green: "#1F4D2E",
-  greenDark: "#163821",
-  yellow: "#E8C547",
-  yellowHover: "#D4B43E",
-  textDark: "#0F1F12",
-  greenSoft: "#A8C5A8",
-  border: "rgba(31, 77, 46, 0.2)",
+  yellow: "#EAFD7C",
+  yellowDark: "#D4E768",
+  purple: "#C299EE",
+  black: "#0A0A0A",
+  panel: "#0A0A0A",
+  panelInner: "#1A1A1A",
+  white: "#FAFAFA",
+  border: "rgba(255,255,255,0.15)",
+  borderStrong: "rgba(255,255,255,0.25)",
+  errorRed: "#FF6B5B",
 };
 
 export default function SubmitProjectPage() {
@@ -124,9 +121,7 @@ export default function SubmitProjectPage() {
       return;
     }
     if (!APPS_SCRIPT_URL) {
-      setErrorMsg(
-        "URL do Apps Script não configurada (NEXT_PUBLIC_APPS_SCRIPT_URL)"
-      );
+      setErrorMsg("URL do Apps Script não configurada");
       setStatus("error");
       return;
     }
@@ -170,40 +165,67 @@ export default function SubmitProjectPage() {
   ];
   const stages = ["Ideia", "MVP", "Em produção", "Com tração", "Escalando"];
 
-  // ===== SUCCESS STATE =====
+  // ===== SUCCESS STATE — ABSOLUTE SOLANA =====
   if (status === "success") {
     return (
       <div
-        className="min-h-screen flex items-center justify-center px-6"
-        style={{ color: BRAND.textDark }}
+        className="min-h-screen flex flex-col items-center justify-center px-6 py-16 relative overflow-hidden"
+        style={{ backgroundColor: BRAND.yellow }}
       >
-        <div className="max-w-xl w-full text-center">
+        {/* halftone background of hands-up guy */}
+        <div className="relative w-full max-w-3xl">
+          <img
+            src="/absolute-solana.png"
+            alt=""
+            className="w-full h-auto block mx-auto"
+            style={{ maxHeight: "60vh", objectFit: "contain" }}
+          />
+          {/* ABSOLUTE SOLANA pixel text overlaid */}
           <div
-            className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-8"
-            style={{ backgroundColor: BRAND.green }}
+            className="absolute inset-x-0 bottom-2 md:bottom-6 text-center px-4"
+            style={{
+              fontFamily: "var(--font-silkscreen), monospace",
+              fontWeight: 700,
+              color: BRAND.black,
+              fontSize: "clamp(2rem, 8vw, 5.5rem)",
+              lineHeight: 0.95,
+              letterSpacing: "0.02em",
+              textShadow: `4px 4px 0 ${BRAND.yellow}`,
+            }}
           >
-            <CheckCircle2 size={40} color={BRAND.yellow} />
+            ABSOLUTE
+            <br />
+            SOLANA
           </div>
-          <h1
-            className="text-6xl mb-4 leading-none"
-            style={{ fontWeight: 800, letterSpacing: "-0.03em" }}
+        </div>
+
+        {/* confirmation block */}
+        <div className="mt-10 max-w-xl text-center">
+          <p
+            className="text-lg md:text-xl mb-2"
+            style={{ color: BRAND.black, fontWeight: 600 }}
           >
-            Recebido!
-          </h1>
-          <p className="text-lg mb-10" style={{ color: BRAND.green }}>
-            Seu projeto <strong>{form.projectName}</strong> foi enviado com
-            sucesso. Vamos revisar e te chamamos no Telegram em até 7 dias.
+            <strong>{form.projectName}</strong> tá no jogo.
+          </p>
+          <p
+            className="text-base mb-8"
+            style={{ color: BRAND.black, opacity: 0.7 }}
+          >
+            Vamos revisar seu pitch e te chamamos no Telegram em até 7 dias.
           </p>
           <button
             onClick={() => window.location.reload()}
             className="px-8 py-3 rounded-full transition-colors"
             style={{
-              backgroundColor: BRAND.green,
-              color: BRAND.cream,
+              backgroundColor: BRAND.black,
+              color: BRAND.yellow,
               fontWeight: 600,
+              fontFamily: "var(--font-silkscreen), monospace",
+              fontSize: "0.85rem",
+              letterSpacing: "0.05em",
             }}
           >
-            Submeter outro projeto
+            SUBMETER OUTRO
           </button>
         </div>
       </div>
@@ -212,42 +234,97 @@ export default function SubmitProjectPage() {
 
   // ===== MAIN FORM =====
   return (
-    <div className="min-h-screen pb-32" style={{ color: BRAND.textDark }}>
+    <div
+      className="min-h-screen pb-32 relative overflow-hidden"
+      style={{ backgroundColor: BRAND.yellow, color: BRAND.black }}
+    >
+      {/* Decorative — Senna car, top right */}
+      <img
+        src="/senna.png"
+        alt=""
+        className="hidden lg:block absolute pointer-events-none select-none"
+        style={{
+          top: "60px",
+          right: "-80px",
+          width: "420px",
+          transform: "rotate(-8deg)",
+          opacity: 0.95,
+        }}
+        aria-hidden="true"
+      />
+
       {/* Header — minimal, single-purpose */}
-      <header className="max-w-3xl mx-auto px-6 pt-16 md:pt-24 pb-12">
+      <header className="max-w-3xl mx-auto px-6 pt-12 md:pt-16 pb-8 relative z-10">
+        {/* Superteam Brasil logo */}
+        <div className="mb-10">
+          <img
+            src="/superteam-logo.png"
+            alt="Superteam Brasil"
+            style={{ height: "44px", width: "auto" }}
+          />
+        </div>
+
+        {/* Eyebrow */}
         <div
-          className="text-xs mb-6 flex items-center gap-2"
+          className="text-xs mb-5 flex items-center gap-2"
           style={{
-            color: BRAND.green,
-            fontWeight: 700,
-            letterSpacing: "0.18em",
+            fontFamily: "var(--font-silkscreen), monospace",
+            color: BRAND.black,
+            letterSpacing: "0.1em",
           }}
         >
           <span
             className="inline-block w-2 h-2 rounded-full"
-            style={{ backgroundColor: BRAND.yellow }}
+            style={{ backgroundColor: BRAND.purple }}
           />
-          SUPERTEAM BRASIL
+          DEMO DAY · 09 MAIO · THE/GARAGE
         </div>
+
         <h1
-          className="leading-[0.9] mb-4"
+          className="leading-[0.88] mb-5"
           style={{
             fontWeight: 800,
-            fontSize: "clamp(3rem, 7vw, 5.5rem)",
+            fontSize: "clamp(3rem, 8vw, 6rem)",
             letterSpacing: "-0.04em",
           }}
         >
-          Submeter Projeto
+          Submeta
+          <br />
+          seu pitch.
         </h1>
-        <p className="text-lg" style={{ color: BRAND.green, fontWeight: 500 }}>
-          Envie seu pitch deck e mostre seu projeto pra gente.
+        <p
+          className="text-lg md:text-xl max-w-xl"
+          style={{ color: BRAND.black, fontWeight: 500, opacity: 0.85 }}
+        >
+          5 minutos no palco. Founders brasileiros construindo na Solana. Demo
+          Day acontece no encerramento do The Garage.
         </p>
       </header>
 
+      {/* Demo Day announcement banner */}
+      <section className="max-w-3xl mx-auto px-6 pb-10 relative z-10">
+        <div
+          className="rounded-3xl overflow-hidden border-4"
+          style={{
+            borderColor: BRAND.black,
+            boxShadow: "8px 8px 0 #0A0A0A",
+          }}
+        >
+          <img
+            src="/demoday-banner.jpg"
+            alt="Demo Day · 09 Maio · The Garage"
+            className="w-full h-auto block"
+          />
+        </div>
+      </section>
+
       {/* Form */}
-      <section id="submit" className="max-w-3xl mx-auto px-6 space-y-8">
+      <section
+        id="submit"
+        className="max-w-3xl mx-auto px-6 space-y-6 relative z-10"
+      >
         {/* 01 — Projeto */}
-        <FormSection title="01 — Projeto">
+        <FormSection title="01 — PROJETO">
           <Field
             label="Nome do projeto"
             value={form.projectName}
@@ -260,7 +337,7 @@ export default function SubmitProjectPage() {
             value={form.description}
             onChange={(v) => update("description", v)}
             error={errors.description}
-            placeholder="Descreva em poucas palavras o que vocês fazem, o problema que resolvem e quem é o público."
+            placeholder="Em poucas palavras: o que vocês fazem, qual problema resolvem, e quem é o público."
             rows={4}
           />
           <div className="grid md:grid-cols-2 gap-5">
@@ -287,8 +364,22 @@ export default function SubmitProjectPage() {
           />
         </FormSection>
 
+        {/* Decorative — disk between sections */}
+        <div className="hidden md:flex justify-end -my-2 px-6">
+          <img
+            src="/disk.png"
+            alt=""
+            className="pointer-events-none select-none"
+            style={{
+              width: "120px",
+              transform: "rotate(8deg)",
+            }}
+            aria-hidden="true"
+          />
+        </div>
+
         {/* 02 — Contato */}
-        <FormSection title="02 — Contato">
+        <FormSection title="02 — CONTATO">
           <div className="grid md:grid-cols-2 gap-5">
             <Field
               label="Founder principal"
@@ -315,22 +406,36 @@ export default function SubmitProjectPage() {
           />
         </FormSection>
 
-        {/* 03 — Arquivos */}
-        <FormSection title="03 — Pitch Deck e Anexos">
+        {/* Decorative — solana opos between sections */}
+        <div className="hidden md:flex justify-start -my-2 px-6">
+          <img
+            src="/solana-opos.png"
+            alt=""
+            className="pointer-events-none select-none"
+            style={{
+              width: "140px",
+              transform: "rotate(-6deg)",
+            }}
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* 03 — Pitch Deck e Anexos */}
+        <FormSection title="03 — PITCH DECK E ANEXOS">
           <div data-error={!!errors.files}>
             <label
               className="block mb-2 text-sm"
-              style={{ color: BRAND.green, fontWeight: 600 }}
+              style={{ color: BRAND.yellow, fontWeight: 600 }}
             >
               Arquivos (até {MAX_FILES})
             </label>
             <p
               className="mb-3 text-xs"
-              style={{ color: BRAND.green, opacity: 0.7 }}
+              style={{ color: BRAND.white, opacity: 0.55 }}
             >
-              Anexe seu pitch deck + até 4 documentos extras (one-pager, modelo
-              financeiro, screenshots, etc.). Máx {MAX_FILE_MB}MB por arquivo,{" "}
-              {MAX_TOTAL_MB}MB no total.
+              Pitch deck + até 4 anexos (one-pager, screenshots, modelo
+              financeiro, etc.). Máx {MAX_FILE_MB}MB por arquivo, {MAX_TOTAL_MB}
+              MB total.
             </p>
 
             <div
@@ -342,20 +447,20 @@ export default function SubmitProjectPage() {
               }}
               className="rounded-2xl px-6 py-10 text-center cursor-pointer transition-colors"
               style={{
-                backgroundColor: "rgba(31, 77, 46, 0.04)",
-                border: `2px dashed ${BRAND.green}`,
+                backgroundColor: BRAND.panelInner,
+                border: `2px dashed ${BRAND.yellow}`,
               }}
             >
               <Upload
                 size={32}
-                style={{ color: BRAND.green, margin: "0 auto 12px" }}
+                style={{ color: BRAND.yellow, margin: "0 auto 12px" }}
               />
-              <div style={{ color: BRAND.green, fontWeight: 600 }}>
-                Clique para selecionar ou arraste seus arquivos
+              <div style={{ color: BRAND.yellow, fontWeight: 600 }}>
+                Clique ou arraste seus arquivos
               </div>
               <div
                 className="text-xs mt-1"
-                style={{ color: BRAND.green, opacity: 0.6 }}
+                style={{ color: BRAND.white, opacity: 0.5 }}
               >
                 PDF, PPTX, KEY, DOC, IMG aceitos
               </div>
@@ -372,7 +477,7 @@ export default function SubmitProjectPage() {
             {errors.files && (
               <div
                 className="mt-2 text-sm"
-                style={{ color: "#B7361E", fontWeight: 500 }}
+                style={{ color: BRAND.errorRed, fontWeight: 500 }}
               >
                 {errors.files}
               </div>
@@ -384,14 +489,17 @@ export default function SubmitProjectPage() {
                   <div
                     key={i}
                     className="flex items-center justify-between rounded-xl px-4 py-3"
-                    style={{ backgroundColor: BRAND.green, color: BRAND.cream }}
+                    style={{
+                      backgroundColor: BRAND.yellow,
+                      color: BRAND.black,
+                    }}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <FileText size={18} style={{ color: BRAND.yellow }} />
+                      <FileText size={18} style={{ color: BRAND.black }} />
                       <div className="min-w-0">
                         <div
                           className="truncate text-sm"
-                          style={{ fontWeight: 500 }}
+                          style={{ fontWeight: 600 }}
                         >
                           {f.name}
                         </div>
@@ -402,7 +510,7 @@ export default function SubmitProjectPage() {
                     </div>
                     <button
                       onClick={() => removeFile(i)}
-                      className="ml-3 p-1 rounded-full hover:bg-black/20 transition-colors"
+                      className="ml-3 p-1 rounded-full hover:bg-black/10 transition-colors"
                       aria-label="Remover arquivo"
                     >
                       <X size={16} />
@@ -411,7 +519,7 @@ export default function SubmitProjectPage() {
                 ))}
                 <div
                   className="text-xs mt-2"
-                  style={{ color: BRAND.green, opacity: 0.7 }}
+                  style={{ color: BRAND.white, opacity: 0.5 }}
                 >
                   {files.length} de {MAX_FILES} arquivos •{" "}
                   {(
@@ -432,7 +540,7 @@ export default function SubmitProjectPage() {
             error={errors.videoUrl}
             placeholder="https://youtube.com/... ou https://loom.com/..."
             hint="YouTube, Loom, Vimeo, Drive — qualquer link público"
-            icon={<Video size={16} style={{ color: BRAND.green }} />}
+            icon={<Video size={16} style={{ color: BRAND.yellow }} />}
           />
         </FormSection>
 
@@ -443,29 +551,22 @@ export default function SubmitProjectPage() {
             disabled={status === "uploading"}
             className="w-full rounded-full py-5 px-8 flex items-center justify-center gap-3 transition-colors disabled:opacity-60"
             style={{
-              backgroundColor: BRAND.yellow,
-              color: BRAND.textDark,
+              backgroundColor: BRAND.black,
+              color: BRAND.yellow,
               fontWeight: 700,
-              fontSize: "1.1rem",
-            }}
-            onMouseEnter={(e) => {
-              if (status !== "uploading")
-                (e.currentTarget as HTMLButtonElement).style.backgroundColor =
-                  BRAND.yellowHover;
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.backgroundColor =
-                BRAND.yellow;
+              fontSize: "1.05rem",
+              fontFamily: "var(--font-silkscreen), monospace",
+              letterSpacing: "0.05em",
             }}
           >
             {status === "uploading" ? (
               <>
                 <Loader2 size={20} className="animate-spin" />
-                Enviando...
+                ENVIANDO...
               </>
             ) : (
               <>
-                Enviar projeto <ArrowRight size={20} />
+                ENVIAR PITCH <ArrowRight size={20} />
               </>
             )}
           </button>
@@ -474,8 +575,8 @@ export default function SubmitProjectPage() {
             <div
               className="mt-4 rounded-xl px-4 py-3 text-sm"
               style={{
-                backgroundColor: "#FFE5E0",
-                color: "#B7361E",
+                backgroundColor: BRAND.black,
+                color: BRAND.errorRed,
                 fontWeight: 500,
               }}
             >
@@ -484,7 +585,7 @@ export default function SubmitProjectPage() {
                 href="https://t.me/cigarrosnft"
                 target="_blank"
                 rel="noreferrer"
-                style={{ textDecoration: "underline" }}
+                style={{ textDecoration: "underline", color: BRAND.yellow }}
               >
                 @cigarrosnft
               </a>
@@ -494,13 +595,33 @@ export default function SubmitProjectPage() {
 
           <p
             className="mt-4 text-xs text-center"
-            style={{ color: BRAND.green, opacity: 0.6 }}
+            style={{ color: BRAND.black, opacity: 0.55 }}
           >
             Ao enviar, você concorda em compartilhar essas informações com a
             equipe do Superteam Brasil.
           </p>
         </div>
       </section>
+
+      {/* Footer — THE/GARAGE logo */}
+      <footer className="max-w-3xl mx-auto px-6 pt-20 pb-8 flex flex-col items-center gap-3 relative z-10">
+        <img
+          src="/the-garage-logo.png"
+          alt="The Garage"
+          style={{ height: "32px", width: "auto" }}
+        />
+        <div
+          className="text-[10px]"
+          style={{
+            fontFamily: "var(--font-silkscreen), monospace",
+            color: BRAND.black,
+            opacity: 0.55,
+            letterSpacing: "0.15em",
+          }}
+        >
+          SOLANA · BRASIL · 2026
+        </div>
+      </footer>
     </div>
   );
 }
@@ -516,17 +637,22 @@ function FormSection({
 }) {
   return (
     <div
-      className="rounded-3xl p-7 md:p-9 space-y-5"
+      className="rounded-3xl p-6 md:p-8 space-y-5"
       style={{
-        backgroundColor: "rgba(255,255,255,0.4)",
-        border: `1px solid ${BRAND.border}`,
+        backgroundColor: BRAND.panel,
+        border: `1px solid ${BRAND.borderStrong}`,
+        boxShadow: "6px 6px 0 #0A0A0A",
       }}
     >
       <div
-        className="text-xs tracking-wider mb-2"
-        style={{ color: BRAND.green, fontWeight: 700, letterSpacing: "0.1em" }}
+        className="text-xs mb-2"
+        style={{
+          fontFamily: "var(--font-silkscreen), monospace",
+          color: BRAND.yellow,
+          letterSpacing: "0.1em",
+        }}
       >
-        {title.toUpperCase()}
+        {title}
       </div>
       {children}
     </div>
@@ -558,7 +684,7 @@ function Field({
     <div data-error={!!error}>
       <label
         className="block mb-2 text-sm"
-        style={{ color: BRAND.green, fontWeight: 600 }}
+        style={{ color: BRAND.yellow, fontWeight: 600 }}
       >
         {label}
       </label>
@@ -575,24 +701,28 @@ function Field({
           placeholder={placeholder}
           className="w-full rounded-xl outline-none transition-colors text-base"
           style={{
-            backgroundColor: BRAND.cream,
-            color: BRAND.textDark,
-            border: `1.5px solid ${error ? "#B7361E" : BRAND.border}`,
+            backgroundColor: "rgba(255,255,255,0.05)",
+            color: BRAND.white,
+            border: `1.5px solid ${error ? BRAND.errorRed : BRAND.border}`,
             padding: icon ? "14px 16px 14px 42px" : "14px 16px",
             fontFamily: "inherit",
           }}
           onFocus={(e) =>
-            (e.target.style.borderColor = error ? "#B7361E" : BRAND.green)
+            (e.target.style.borderColor = error
+              ? BRAND.errorRed
+              : BRAND.yellow)
           }
           onBlur={(e) =>
-            (e.target.style.borderColor = error ? "#B7361E" : BRAND.border)
+            (e.target.style.borderColor = error
+              ? BRAND.errorRed
+              : BRAND.border)
           }
         />
       </div>
       {hint && !error && (
         <div
           className="mt-1 text-xs"
-          style={{ color: BRAND.green, opacity: 0.6 }}
+          style={{ color: BRAND.white, opacity: 0.5 }}
         >
           {hint}
         </div>
@@ -600,7 +730,7 @@ function Field({
       {error && (
         <div
           className="mt-1 text-xs"
-          style={{ color: "#B7361E", fontWeight: 500 }}
+          style={{ color: BRAND.errorRed, fontWeight: 500 }}
         >
           {error}
         </div>
@@ -630,7 +760,7 @@ function Textarea({
     <div data-error={!!error}>
       <label
         className="block mb-2 text-sm"
-        style={{ color: BRAND.green, fontWeight: 600 }}
+        style={{ color: BRAND.yellow, fontWeight: 600 }}
       >
         {label}
       </label>
@@ -641,23 +771,23 @@ function Textarea({
         rows={rows}
         className="w-full rounded-xl outline-none transition-colors text-base resize-none leading-relaxed"
         style={{
-          backgroundColor: BRAND.cream,
-          color: BRAND.textDark,
-          border: `1.5px solid ${error ? "#B7361E" : BRAND.border}`,
+          backgroundColor: "rgba(255,255,255,0.05)",
+          color: BRAND.white,
+          border: `1.5px solid ${error ? BRAND.errorRed : BRAND.border}`,
           padding: "14px 16px",
           fontFamily: "inherit",
         }}
         onFocus={(e) =>
-          (e.target.style.borderColor = error ? "#B7361E" : BRAND.green)
+          (e.target.style.borderColor = error ? BRAND.errorRed : BRAND.yellow)
         }
         onBlur={(e) =>
-          (e.target.style.borderColor = error ? "#B7361E" : BRAND.border)
+          (e.target.style.borderColor = error ? BRAND.errorRed : BRAND.border)
         }
       />
       {error && (
         <div
           className="mt-1 text-xs"
-          style={{ color: "#B7361E", fontWeight: 500 }}
+          style={{ color: BRAND.errorRed, fontWeight: 500 }}
         >
           {error}
         </div>
@@ -679,7 +809,7 @@ function Select({ label, value, onChange, error, options }: SelectProps) {
     <div data-error={!!error}>
       <label
         className="block mb-2 text-sm"
-        style={{ color: BRAND.green, fontWeight: 600 }}
+        style={{ color: BRAND.yellow, fontWeight: 600 }}
       >
         {label}
       </label>
@@ -688,25 +818,27 @@ function Select({ label, value, onChange, error, options }: SelectProps) {
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-xl outline-none transition-colors text-base appearance-none cursor-pointer"
         style={{
-          backgroundColor: BRAND.cream,
-          color: BRAND.textDark,
-          border: `1.5px solid ${error ? "#B7361E" : BRAND.border}`,
+          backgroundColor: "rgba(255,255,255,0.05)",
+          color: BRAND.white,
+          border: `1.5px solid ${error ? BRAND.errorRed : BRAND.border}`,
           padding: "14px 40px 14px 16px",
           fontFamily: "inherit",
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231F4D2E' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23EAFD7C' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
           backgroundRepeat: "no-repeat",
           backgroundPosition: "right 16px center",
         }}
         onFocus={(e) =>
-          (e.target.style.borderColor = error ? "#B7361E" : BRAND.green)
+          (e.target.style.borderColor = error ? BRAND.errorRed : BRAND.yellow)
         }
         onBlur={(e) =>
-          (e.target.style.borderColor = error ? "#B7361E" : BRAND.border)
+          (e.target.style.borderColor = error ? BRAND.errorRed : BRAND.border)
         }
       >
-        <option value="">Selecione...</option>
+        <option value="" style={{ backgroundColor: BRAND.black }}>
+          Selecione...
+        </option>
         {options.map((o) => (
-          <option key={o} value={o}>
+          <option key={o} value={o} style={{ backgroundColor: BRAND.black }}>
             {o}
           </option>
         ))}
@@ -714,7 +846,7 @@ function Select({ label, value, onChange, error, options }: SelectProps) {
       {error && (
         <div
           className="mt-1 text-xs"
-          style={{ color: "#B7361E", fontWeight: 500 }}
+          style={{ color: BRAND.errorRed, fontWeight: 500 }}
         >
           {error}
         </div>

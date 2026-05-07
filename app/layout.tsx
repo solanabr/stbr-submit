@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Bricolage_Grotesque, Silkscreen } from "next/font/google";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -9,13 +9,21 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
+const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-silkscreen",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Submeter Projeto — Superteam Brasil",
+  title: "Demo Day — Superteam Brasil × The Garage",
   description:
-    "Envie seu pitch deck e mostre seu projeto pra equipe do Superteam Brasil.",
+    "Submeta seu pitch deck pro Demo Day do The Garage. Solana × Brasil.",
   openGraph: {
-    title: "Submeter Projeto — Superteam Brasil",
-    description: "Envie seu pitch deck e mostre seu projeto pra gente.",
+    title: "Demo Day — Superteam Brasil × The Garage",
+    description:
+      "Submeta seu pitch deck pro Demo Day do The Garage. Solana × Brasil.",
     locale: "pt_BR",
     type: "website",
   },
@@ -27,7 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={bricolage.variable}>
+    <html
+      lang="pt-BR"
+      className={`${bricolage.variable} ${silkscreen.variable}`}
+    >
       <body className="font-sans">{children}</body>
     </html>
   );
