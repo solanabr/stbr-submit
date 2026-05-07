@@ -364,20 +364,6 @@ export default function SubmitProjectPage() {
           />
         </FormSection>
 
-        {/* Decorative — disk between sections */}
-        <div className="hidden md:flex justify-end -my-2 px-6">
-          <img
-            src="/disk.png"
-            alt=""
-            className="pointer-events-none select-none"
-            style={{
-              width: "120px",
-              transform: "rotate(8deg)",
-            }}
-            aria-hidden="true"
-          />
-        </div>
-
         {/* 02 — Contato */}
         <FormSection title="02 — CONTATO">
           <div className="grid md:grid-cols-2 gap-5">
@@ -405,20 +391,6 @@ export default function SubmitProjectPage() {
             placeholder="@username"
           />
         </FormSection>
-
-        {/* Decorative — solana opos between sections */}
-        <div className="hidden md:flex justify-start -my-2 px-6">
-          <img
-            src="/solana-opos.png"
-            alt=""
-            className="pointer-events-none select-none"
-            style={{
-              width: "140px",
-              transform: "rotate(-6deg)",
-            }}
-            aria-hidden="true"
-          />
-        </div>
 
         {/* 03 — Pitch Deck e Anexos */}
         <FormSection title="03 — PITCH DECK E ANEXOS">
