@@ -211,7 +211,8 @@ export default function SubmitProjectPage() {
             className="text-base mb-8"
             style={{ color: BRAND.black, opacity: 0.7 }}
           >
-            Vamos revisar seu pitch e te chamamos no Telegram em até 7 dias.
+            Vamos revisar seu pitch e te chamamos no Telegram ou WhatsApp até
+            sexta-feira (08/05/2026).
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -315,6 +316,100 @@ export default function SubmitProjectPage() {
             alt="Demo Day · 09 Maio · The Garage"
             className="w-full h-auto block"
           />
+        </div>
+      </section>
+
+      {/* Tips callout */}
+      <section className="max-w-3xl mx-auto px-6 pb-12 relative z-10">
+        <div
+          className="rounded-3xl px-7 md:px-10 py-8 md:py-10 border-4"
+          style={{
+            backgroundColor: BRAND.yellow,
+            borderColor: BRAND.black,
+            boxShadow: "8px 8px 0 #0A0A0A",
+            color: BRAND.black,
+          }}
+        >
+          <div className="flex items-baseline gap-3 mb-5">
+            <div
+              style={{
+                fontFamily: "var(--font-silkscreen), monospace",
+                fontSize: "0.7rem",
+                letterSpacing: "0.15em",
+              }}
+            >
+              DICAS DE OURO
+            </div>
+            <div
+              className="h-px flex-1"
+              style={{ backgroundColor: "rgba(0,0,0,0.2)" }}
+            />
+          </div>
+
+          <h2
+            className="text-2xl md:text-4xl mb-7"
+            style={{
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.0,
+            }}
+          >
+            Como impressionar
+            <br />
+            os jurados.
+          </h2>
+
+          <ol className="space-y-5">
+            {[
+              {
+                title: "Capricha no one-liner",
+                body: "Descreva sua solução em uma frase. Se o jurado não pegar o que vocês fazem em 10 segundos, perdeu o interesse.",
+              },
+              {
+                title: "3 minutos é 3 minutos",
+                body: "Cronômetro vale. Quando termina o tempo, o microfone é silenciado — insistir custa pontos. Ensaia com timer antes.",
+              },
+              {
+                title: "Mostra, não conta",
+                body: "Se o produto funciona, abre ele no palco. Demo ao vivo vale mais que 20 slides bonitos.",
+              },
+              {
+                title: "Repositório público",
+                body: "Deixa o GitHub aberto e a URL acessível pros jurados verificarem o que vocês construíram. Credibilidade.",
+              },
+              {
+                title: "Revisa antes de mandar",
+                body: "Erros de português nos slides ou legendas do vídeo matam pontuação. Faz um último pass com calma.",
+              },
+            ].map((tip, i) => (
+              <li key={i} className="flex gap-4 md:gap-5">
+                <div
+                  className="flex-shrink-0 flex items-center justify-center rounded-md"
+                  style={{
+                    backgroundColor: BRAND.black,
+                    color: BRAND.yellow,
+                    fontFamily: "var(--font-silkscreen), monospace",
+                    width: "36px",
+                    height: "36px",
+                    fontSize: "0.7rem",
+                  }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <div className="flex-1 pt-1">
+                  <div className="font-bold mb-1 text-base md:text-lg">
+                    {tip.title}
+                  </div>
+                  <div
+                    className="text-sm md:text-base leading-relaxed"
+                    style={{ opacity: 0.78 }}
+                  >
+                    {tip.body}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
