@@ -296,7 +296,7 @@ export default function SubmitProjectPage() {
           className="text-lg md:text-xl max-w-xl"
           style={{ color: BRAND.black, fontWeight: 500, opacity: 0.85 }}
         >
-          5 minutos no palco. Founders brasileiros construindo na Solana. Demo
+          3 minutos no palco. Founders brasileiros construindo na Solana. Demo
           Day acontece no encerramento do The Garage.
         </p>
       </header>
